@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宋式殿阁 · A Song dynasty timber hall</title>
+<meta name="description" content="依《营造法式》（1103）的制度生成的一座宋式殿阁，在浏览器里实时渲染。A timber hall built from the rules of the Yingzao Fashi (1103), rendered live in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="宋式殿阁 · A Song dynasty timber hall">
+<meta property="og:description" content="依《营造法式》（1103）的制度生成的一座宋式殿阁，在浏览器里实时渲染。A timber hall built from the rules of the Yingzao Fashi (1103), rendered live in the browser.">
+<meta property="og:url" content="https://dengsongwang.github.io/yingzao-song-dynasty-architecture-3d/">
+<meta property="og:image" content="https://dengsongwang.github.io/yingzao-song-dynasty-architecture-3d/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="license" href="./licenses.txt">
+<link rel="icon" href="./icon-aed600f3.png">
+<link rel="stylesheet" href="./style-afdb28d4.css">
+</head>
+<body class="shut">
+<div id="view"></div>
+
+<!-- 开卷 -->
+<div id="scroll"><div id="silk"><img src="./open-4228009a.webp" alt="绢本：云上殿阁"></div><i id="roller"></i><p id="step"></p></div>
+
+<div id="ui">
+	<button id="yu" class="tone" aria-label="宇：空间"><i></i><span>四方上下</span></button>
+	<button id="zhou" class="tone" aria-label="宙：时间"><i></i><span>往古来今</span></button>
+	<div id="title"><h1>宋式殿阁</h1><p>依《营造法式》</p></div>
+	<p id="g-yu">宇，屋檐也。</p>
+	<p id="g-zhou">宙，栋梁也。<small>高诱注《淮南子》</small></p>
+
+	<div id="gloss" class="tone"></div>
+	<p id="line" class="tone" lang="en"></p>
+	<button id="hint" class="tone" hidden></button>
+	<div id="read"></div>
+	<div id="marks"></div>
+	<p id="name" class="tone"></p>
+	<nav id="few" class="tone"><button id="sound" aria-pressed="false">声</button><button id="trace">成画</button><button id="about">跋</button></nav>
+
+	<aside id="space" class="sheet"><img class="front" src="./front-3ee412e9.webp" alt="正样"><img class="plan" src="./plan-3ba27a49.webp" alt="地盘"></aside>
+	<aside id="time" class="sheet">
+		<h2>寸陰是競</h2>
+		<div id="rod"></div>
+		<div id="skies"><button data-sky="clear"><b>羲暉晃曜</b>晴</button><button data-sky="rain"><b>雲騰致雨</b>雨霁</button><button data-sky="mist"><b>曠遠緜邈</b>雾</button><button data-sky="snow"><b>寒來暑往</b>雪</button></div>
+	</aside>
+
+	<article id="ba" hidden>
+		<div class="leaf">
+			<h2>跋</h2>
+			<p>宇，屋檐也；宙，栋梁也。汉人高诱如此注《淮南子》。往古来今谓之宙，四方上下谓之宇，一座房子的两处构件，成了时间与空间的名字。此卷即由此起意：左边一字管时辰与营造，右边一字管立足与剖切，中间是一座殿。</p>
+			<p>殿为三间九脊，五铺作单杪单下昂，用第三等材，丹粉刷饰。尺寸依李诫《营造法式》（崇宁二年，一一〇三）的制度与图样推算，并非某一座现存建筑的复原。</p>
+			<p>题字取自赵佶《千字文》卷（崇宁三年，一一〇四，上海博物馆藏），逐字描自影印本。卷中“玄”作“元”，避宋圣祖名讳；“朗”作“晃”，亦从原卷。开卷一景仿其《瑞鹤图》（政和二年，一一一二，辽宁省博物馆藏）。小字用朱雀仿宋。</p>
+			<p>全屋一万余件，由程序逐件生成；花木、瓦兽、屏风画、风声雨滴亦然。光影随时辰实时计算。“成画”以光线追踪逐遍算出，需两三分钟。</p>
+			<p>滚轮行卷，拖动四顾，点物问名。离卷之后滚轮为远近，WASD 行走，Q、E 升降，H 隐去文字，Esc 退回。灯可点，门可推。</p>
+			<div class="en" lang="en"><p>A Northern Song timber hall, built from the rules of the <i>Yingzao Fashi</i> (1103) and rendered live in the browser. The large characters are traced from Emperor Huizong’s own <i>Thousand Characters</i> (1104). The Chinese word for the universe names two parts of a house, 宇 the eaves and 宙 the ridge beam. Here they are the two handles of the page: space on the right, time on the left.</p>
+			<p>Modelled with Sculta. Drawn with three.js, three-mesh-bvh and three-gpu-pathtracer (MIT), denoised with Open Image Denoise (Apache-2.0). Set in Zhuque Fangsong and IM Fell English (SIL OFL 1.1).</p></div>
+		</div>
+	</article>
+</div>
+<script>
+// Only for the web site: tools/pack_v2.mjs puts this into its index.html and fills in the list.
+// It fetches the house, and opens the scroll by a tenth at a time while the data comes in; then the page itself begins.
+( async () => {
+
+	const LIST = [["main","main","data/main-077d4a1a.dat",594940,"text/javascript"],["files","hall","data/hall-83bdef60.dat",8698918,"model/gltf-binary"],["files","flora","data/flora-faa3c757.dat",8322323,"model/gltf-binary"],["files","court","data/court-7895c6b2.dat",2511029,"model/gltf-binary"],["oidn","oidn","data/oidn-e13cc45f.dat",1720328,"application/octet-stream"],["files","orn","data/orn-a565b836.dat",1616981,"model/gltf-binary"],["textures","stone_d","data/stone_d-0b55aa8c.jpg",1110313,"image/jpeg"],["textures","timber_d","data/timber_d-01cc45e4.jpg",904065,"image/jpeg"],["textures","painting","data/painting-464ab0d4.jpg",884230,"image/jpeg"],["textures","stone_n","data/stone_n-b490fc65.jpg",706621,"image/jpeg"],["textures","timber_n","data/timber_n-2e2cb793.jpg",597803,"image/jpeg"],["textures","soil_n","data/soil_n-907cac9a.jpg",569725,"image/jpeg"],["textures","bark_n","data/bark_n-c5c73197.jpg",343018,"image/jpeg"],["textures","bark_d","data/bark_d-a23ef832.jpg",330779,"image/jpeg"],["textures","brick_d","data/brick_d-53d1ff1c.jpg",303194,"image/jpeg"],["textures","soil_d","data/soil_d-4cf0f08b.jpg",287383,"image/jpeg"],["textures","clay_d","data/clay_d-97b22ded.jpg",275003,"image/jpeg"],["textures","brick_n","data/brick_n-204d09ad.jpg",274466,"image/jpeg"],["textures","clay_n","data/clay_n-55b7cdc8.jpg",263336,"image/jpeg"],["textures","plaster_d","data/plaster_d-a92cb29d.jpg",246064,"image/jpeg"],["files","cranes","data/cranes-0e2ac263.dat",162134,"model/gltf-binary"],["files","site","data/site-ace84397.dat",152291,"model/gltf-binary"],["textures","plaster_n","data/plaster_n-6fa300c9.jpg",99162,"image/jpeg"]], all = LIST.reduce( ( s, f ) => s + f[ 3 ], 0 ), A = { files: {}, textures: {}, oidn: {}, main: {} };
+	const $ = id => document.getElementById( id ), body = document.body, nap = s => new Promise( r => setTimeout( r, s * 1000 ) );
+	const open = ( k, sec ) => { body.style.setProperty( '--d', `${ sec }s` ); body.style.setProperty( '--p', k ); };
+	const end = ( zh, en ) => { open( 1, 1.1 ); body.classList.add( 'open' ); $( 'step' ).textContent = ''; $( 'hint' ).innerHTML = `${ zh }<em lang="en">${ en }</em>`; $( 'hint' ).hidden = false; };
+
+	// a phone may know WebGPU, but not carry a house of nine million triangles; and this page is made for wheel and pointer
+	if ( ! navigator.gpu || matchMedia( '(hover: none) and (pointer: coarse)' ).matches || ! await navigator.gpu.requestAdapter() )
+		return end( '此卷须在电脑上，用新版 Chrome 或 Edge 展开', 'please open it in desktop Chrome or Edge' );
+
+	// a download that breaks off goes on where it broke; when nothing at all has come for 15 s, hang up and dial again
+	let got = 0, lost = false, line = new AbortController(), last = 0, idle = 0;
+	const watch = setInterval( () => { idle = got === last ? idle + 1 : 0; last = got; if ( idle > 15 ) { idle = 0; line.abort(); line = new AbortController(); } }, 1000 );
+	const get = async ( url, size ) => {
+
+		let parts = [], n = 0, tries = 0;
+		while ( true ) try {
+
+			const r = await fetch( url, { priority: 'low', signal: line.signal, headers: n ? { range: `bytes=${ n }-` } : {} } );
+			if ( ! r.ok ) throw new Error( `${ url } ${ r.status }` );
+			if ( n && r.status !== 206 ) { got -= n; n = 0; parts = []; }
+			for ( const s = r.body.getReader(); ; ) {
+
+				const { done, value } = await s.read();
+				if ( done ) break;
+				parts.push( value );
+				n += value.length;
+				got += value.length;
+				tries = 0;
+
+			}
+			if ( n < size ) throw new Error( `${ url } cut short` );
+			return new Blob( parts );
+
+		} catch ( e ) {
+
+			if ( ++ tries > 6 ) throw e;
+			await nap( tries );
+
+		}
+
+	};
+
+	const opening = ( async () => {
+
+		$( 'step' ).textContent = '开卷';
+		for ( let n = 0, k; ( k = Math.floor( 10 * got / all ) ) < 10 && ! lost; await nap( 0.1 ) ) if ( k > n ) {
+
+			$( 'step' ).textContent = `开卷　${ '〇一二三四五六七八九'[ n = k ] }成`;
+			open( 0.06 * k, 1.1 );
+			await nap( 1.1 );
+
+		}
+
+	} )();
+	try {
+
+		await Promise.all( LIST.map( async ( [ group, key, url, size, type ] ) => {
+
+			let b = await get( url, size );
+			if ( url.endsWith( '.dat' ) ) b = await new Response( b.stream().pipeThrough( new DecompressionStream( 'gzip' ) ) ).blob();
+			A[ group ][ key ] = URL.createObjectURL( new Blob( [ b ], { type } ) );
+
+		} ) );
+
+	} catch ( e ) {
+
+		lost = true;
+		console.log( e.message );
+		return end( '网络断了，请刷新再试', 'the connection was lost, please reload' );
+
+	} finally { clearInterval( watch ); }
+	await opening;
+	$( 'step' ).textContent = '开卷';
+	open( window.__at = 0.6, 1.1 );
+	window.__OIDN_URL = A.oidn.oidn;
+	window.__ASSETS = A;
+	import( A.main.main );
+
+} )();
+</script>
+</body>
+</html>
